@@ -70,6 +70,14 @@ namespace Webapi1.Controllers
             await _context.SaveChangesAsync();
             return Ok("Updated syccessfully");
         }
+        [HttpDelete]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var find=await _context.Patients.FirstOrDefaultAsync(p=>p.Id== id); 
+             _context.Patients.Remove(find);
+            await _context.SaveChangesAsync();
+            return Ok("Succesfully deleted");
+        }
 
     }
 }
